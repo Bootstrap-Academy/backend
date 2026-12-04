@@ -123,12 +123,10 @@ async def main():
                 "PASS Redis invalidation denied after commit: fanout still reached all services; stale JWT denied",
                 flush=True,
             )
-            await db.execute(
-                """CREATE FUNCTION t10_ack_fault() RETURNS trigger LANGUAGE plpgsql AS $$
+            await db.execute("""CREATE FUNCTION t10_ack_fault() RETURNS trigger LANGUAGE plpgsql AS $$
                 BEGIN IF OLD.service='skills' THEN RAISE EXCEPTION 'synthetic acknowledgement COMMIT failure'; END IF; RETURN OLD; END $$;
                 CREATE CONSTRAINT TRIGGER t10_ack_fault AFTER DELETE ON user_deletion_work
-                DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION t10_ack_fault();"""
-            )
+                DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION t10_ack_fault();""")
             await db.execute(
                 "INSERT INTO user_deletion_work (user_id,service) VALUES ('ffffffff-ffff-4fff-8fff-ffffffffffff','challenges')"
             )

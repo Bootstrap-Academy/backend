@@ -109,6 +109,13 @@ let
   };
 
   crateOverrides = mergeOverrideSets defaultOverrides {
+    # nixpkgs links aws-lc-sys >= 0.42 against the system aws-lc, but buildRustCrate does not add that library
+    # to the runpath of the binaries. Build the AWS-LC sources bundled with the crate statically, as before.
+    aws-lc-sys = attrs: {
+      nativeBuildInputs = [ pkgs.cmake ];
+      buildInputs = [ ];
+      env.AWS_LC_SYS_CMAKE_BUILDER = 1;
+    };
     academy = binOverride "academy";
     academy_render_daemon = binOverride "academy-render-daemon";
     academy_testing = binOverride "academy-testing";

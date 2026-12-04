@@ -6,8 +6,7 @@
   ...
 }:
 testers.runNixOSTest (
-  { config, ... }:
-  {
+  { config, ... }: {
     name = "academy-basics";
 
     nodes.machine = {

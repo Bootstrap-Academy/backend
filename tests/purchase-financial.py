@@ -159,8 +159,7 @@ for service in (provider, smtp):
     threading.Thread(target=service.serve_forever, daemon=True).start()
 
 CONFIG = WORK / "config.toml"
-CONFIG.write_text(
-    f"""[database]
+CONFIG.write_text(f"""[database]
 url = "{URL}"
 [http]
 address = "127.0.0.1:{APIPORT}"
@@ -183,8 +182,7 @@ coins = 3600
 invoices_archive = "{WORK}/invoices"
 credit_notes_archive = "{WORK}/credits"
 final_statements_archive = "{WORK}/final"
-"""
-)
+""")
 ENV = os.environ | {"ACADEMY_CONFIG": f"{CONFIG}:{ROOT}/config.dev.toml", "RUST_LOG": "warn"}
 
 
@@ -255,13 +253,11 @@ def retry():
 
 
 def commit_fault(oid, field):
-    sql(
-        f"""CREATE FUNCTION t7_commit_fault() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN
+    sql(f"""CREATE FUNCTION t7_commit_fault() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN
         IF NEW.order_id='{oid}' AND OLD.{field} IS NULL AND NEW.{field} IS NOT NULL THEN
             RAISE EXCEPTION 'synthetic deferred COMMIT failure'; END IF; RETURN NEW; END $$;
         CREATE CONSTRAINT TRIGGER t7_commit_fault AFTER UPDATE ON paypal_payments
-        DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION t7_commit_fault();"""
-    )
+        DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION t7_commit_fault();""")
 
 
 def clear_fault():

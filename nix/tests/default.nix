@@ -185,41 +185,37 @@ let
       virtualisation.qemu.options = [ "-rtc base=2024-01-01T06:00:00" ];
     };
 
-  interactiveModule =
-    { hostPort, ... }:
-    {
-      _module.args.hostPort = lib.mkDefault 8000;
-      services.academy.backend.settings.http.address = lib.mkForce "0.0.0.0:8000";
-      networking.firewall.allowedTCPPorts = [ 8000 ];
-      virtualisation.graphics = false;
-      virtualisation.forwardPorts = [
-        {
-          from = "host";
-          host.port = hostPort;
-          guest.port = 8000;
-        }
-      ];
-    };
+  interactiveModule = { hostPort, ... }: {
+    _module.args.hostPort = lib.mkDefault 8000;
+    services.academy.backend.settings.http.address = lib.mkForce "0.0.0.0:8000";
+    networking.firewall.allowedTCPPorts = [ 8000 ];
+    virtualisation.graphics = false;
+    virtualisation.forwardPorts = [
+      {
+        from = "host";
+        host.port = hostPort;
+        guest.port = 8000;
+      }
+    ];
+  };
 
   mkPythonTest =
     name:
     testers.runNixOSTest {
       name = "academy-${removeSuffix name}";
 
-      nodes.machine =
-        { pkgs, ... }:
-        {
-          imports = [ defaultModule ];
-          environment.systemPackages = [
-            (pkgs.python3.withPackages (
-              p: with p; [
-                httpx
-                pyotp
-                pypdf
-              ]
-            ))
-          ];
-        };
+      nodes.machine = { pkgs, ... }: {
+        imports = [ defaultModule ];
+        environment.systemPackages = [
+          (pkgs.python3.withPackages (
+            p: with p; [
+              httpx
+              pyotp
+              pypdf
+            ]
+          ))
+        ];
+      };
 
       interactive.sshBackdoor.enable = true;
       interactive.defaults = interactiveModule;

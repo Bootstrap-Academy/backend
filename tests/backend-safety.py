@@ -27,7 +27,6 @@ import urllib.error
 import urllib.request
 from uuid import uuid4
 
-
 REPO = Path(__file__).resolve().parents[1]
 
 
@@ -152,8 +151,7 @@ class Fixture:
         api, pg, cache = (self.ports[name] for name in ("api", "pg", "cache"))
         peer = self.peer.server_address[1]
         smtp = self.smtp.server_address[1]
-        (self.base / "fixture.toml").write_text(
-            f"""
+        (self.base / "fixture.toml").write_text(f"""
 [http]
 address = "127.0.0.1:{api}"
 [database]
@@ -204,8 +202,7 @@ credit_notes_archive = "{self.base}/credits"
 final_statements_archive = "{self.base}/statements"
 [learning_policy]
 {self.policy}
-"""
-        )
+""")
 
     def __enter__(self):
         try:
@@ -498,13 +495,11 @@ def coin_receipt_and_ledger_rollback_together(f):
     user = f.account(coins=8)
     path = f"/shop/_internal/coin-operations/{uuid4()}/{user['id']}"
     debit = {"coins": -3, "description": "synthetic rollback", "credit_note": False}
-    f.sql(
-        f"""CREATE FUNCTION safety_ledger_fault() RETURNS trigger LANGUAGE plpgsql AS $$
+    f.sql(f"""CREATE FUNCTION safety_ledger_fault() RETURNS trigger LANGUAGE plpgsql AS $$
         BEGIN IF NEW.user_id='{user['id']}'::uuid THEN RAISE EXCEPTION 'synthetic ledger failure';
         END IF; RETURN NEW; END; $$;
         CREATE TRIGGER safety_ledger_fault BEFORE INSERT ON transactions
-        FOR EACH ROW EXECUTE FUNCTION safety_ledger_fault();"""
-    )
+        FOR EACH ROW EXECUTE FUNCTION safety_ledger_fault();""")
     try:
         f.request(path, "PUT", debit, f.shop, expected=500)
         assert f.balance(user) == 8

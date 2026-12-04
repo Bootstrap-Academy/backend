@@ -37,7 +37,6 @@ from uuid import uuid4
 
 from purchase_provider import provider_handler
 
-
 REPO = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("sensitive_publication", REPO / "tests/publication.py")
 publication = importlib.util.module_from_spec(spec)
@@ -117,15 +116,12 @@ class Fixture(publication.Fixture):
             'validate_endpoint_override = "http://127.0.0.1:1/"',
             f'validate_endpoint_override = "http://127.0.0.1:{oauth}/validate/"',
         )
-        path.write_text(
-            config
-            + f"""
+        path.write_text(config + f"""
 [oauth2.providers.test]
 auth_url = "http://127.0.0.1:{oauth}/oauth2/authorize"
 token_url = "http://127.0.0.1:{oauth}/oauth2/token"
 userinfo_url = "http://127.0.0.1:{oauth}/user"
-"""
-        )
+""")
 
     def request(self, path, method="GET", body=None, token=None, expected=200):
         # Preserve empty and non-JSON replies, so an error remains an HTTP
@@ -336,12 +332,10 @@ class OwnerLock:
 
 
 def blocked(f):
-    raw = f.sql(
-        """SELECT coalesce(jsonb_agg(jsonb_build_object('pid',pid,
+    raw = f.sql("""SELECT coalesce(jsonb_agg(jsonb_build_object('pid',pid,
         'event',wait_event,'query',query,'blocking_pids',pg_blocking_pids(pid)) ORDER BY pid),'[]')::text
         FROM pg_stat_activity WHERE datname=current_database() AND pid<>pg_backend_pid()
-        AND wait_event_type='Lock' AND state='active'"""
-    )
+        AND wait_event_type='Lock' AND state='active'""")
     return json.loads(raw)
 
 

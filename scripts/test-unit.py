@@ -11,7 +11,6 @@ import subprocess
 import tempfile
 import uuid
 
-
 # Exact inputs formerly interpreted by the integration tests, not toolchain namespaces.
 HISTORICAL_FIXTURE_ENV = (
     "BOOTSTRAP_DETERMINATION_FIXTURE",

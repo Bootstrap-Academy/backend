@@ -212,23 +212,19 @@ in
           };
         })
 
-        // (lib.mapAttrs' (
-          task:
-          { schedule }:
-          {
-            name = "academy-task-${task}";
-            value = baseConfig // {
-              startAt = schedule;
-              script = ''
-                ${lib.getExe cfg.package} task ${task}
-              '';
-              serviceConfig = baseConfig.serviceConfig // {
-                Type = "oneshot";
-                Restart = "on-failure";
-              };
+        // (lib.mapAttrs' (task: { schedule }: {
+          name = "academy-task-${task}";
+          value = baseConfig // {
+            startAt = schedule;
+            script = ''
+              ${lib.getExe cfg.package} task ${task}
+            '';
+            serviceConfig = baseConfig.serviceConfig // {
+              Type = "oneshot";
+              Restart = "on-failure";
             };
-          }
-        ) cfg.tasks);
+          };
+        }) cfg.tasks);
 
       services.postgresql = lib.mkIf cfg.localDatabase {
         enable = true;

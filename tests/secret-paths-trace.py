@@ -140,8 +140,7 @@ class Fixture(TraceFixture):
             self.server(self.captcha_server)
         port = self.captcha_server.server_address[1]
         with (self.base / "fixture.toml").open("a") as f:
-            f.write(
-                f"""\n[recaptcha]
+            f.write(f"""\n[recaptcha]
 enable = {str(self.captcha_enabled).lower()}
 sitekey = "owned-public-sitekey"
 secret = "{self.captcha_secret}"
@@ -161,8 +160,7 @@ userinfo_url = "http://127.0.0.1:9/userinfo"
 userinfo_id_key = "id"
 userinfo_name_key = "name"
 scopes = []
-"""
-            )
+""")
 
     def last_mail_code(self):
         values = re.findall(r"\b[A-Z0-9]{4}(?:-[A-Z0-9]{4}){3}\b", self.smtp.bodies[-1])

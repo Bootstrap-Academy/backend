@@ -45,15 +45,13 @@ async def run(label):
 
 async def fault(db, enabled):
     if enabled:
-        await db.execute(
-            """
+        await db.execute("""
             CREATE FUNCTION t10_scheduling_ack_fault() RETURNS trigger LANGUAGE plpgsql AS $$
             BEGIN IF OLD.service='skills' THEN RAISE EXCEPTION 'synthetic skills acknowledgement COMMIT failure';
             END IF; RETURN OLD; END $$;
             CREATE CONSTRAINT TRIGGER t10_scheduling_ack_fault AFTER DELETE ON user_deletion_work
             DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION t10_scheduling_ack_fault();
-        """
-        )
+        """)
     else:
         await db.execute(
             "DROP TRIGGER t10_scheduling_ack_fault ON user_deletion_work; DROP FUNCTION t10_scheduling_ack_fault()"
@@ -168,14 +166,12 @@ async def main():
 
         # A failed pre-delivery scheduling COMMIT must never send HTTP.
         await db.execute("INSERT INTO user_deletion_work(user_id,service) VALUES ($1,'skills')", HELD)
-        await db.execute(
-            """
+        await db.execute("""
             CREATE FUNCTION t10_claim_fault() RETURNS trigger LANGUAGE plpgsql AS $$
             BEGIN RAISE EXCEPTION 'synthetic claim COMMIT failure'; END $$;
             CREATE CONSTRAINT TRIGGER t10_claim_fault AFTER UPDATE ON user_deletion_work
             DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION t10_claim_fault();
-        """
-        )
+        """)
         before = len(deliveries())
         assert await run("claim-commit-rejected") == 1
         assert len(deliveries()) == before

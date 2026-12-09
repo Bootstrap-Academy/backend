@@ -283,17 +283,17 @@
     },
     "nixpkgs-clorinde": {
       "locked": {
-        "lastModified": 1779560665,
-        "narHash": "sha256-tpyBcxPpcQb8ukyNF7DoCwfSY3VPsxHoYwj00Cayv5o=",
+        "lastModified": 1796808675,
+        "narHash": "sha256-gHU+lJYfbgCljHeUYuBROrnKS8KYxpG60xfXJ48Xri4=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "64c08a7ca051951c8eae34e3e3cb1e202fe36786",
+        "rev": "cba6bb72464c44b7810e37f9e5db3e3dd5d32ff4",
         "type": "github"
       },
       "original": {
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "64c08a7ca051951c8eae34e3e3cb1e202fe36786",
+        "rev": "cba6bb72464c44b7810e37f9e5db3e3dd5d32ff4",
         "type": "github"
       }
     },

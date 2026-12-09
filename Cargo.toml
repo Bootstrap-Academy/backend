@@ -136,7 +136,7 @@ lettre = { version = "0.11.23", default-features = false, features = [
   "tokio1",
   "tokio1-rustls-tls",
 ] }
-mime = { version = "0.3.17", default-features = false }
+mime = { version = "0.3.18", default-features = false }
 mockall = { version = "0.14.0", default-features = false }
 nutype = { version = "0.7.0", default-features = false, features = ["std", "regex", "serde", "schemars08"] }
 oauth2 = { version = "5.0.0", default-features = false, features = ["reqwest", "rustls-tls"] }

@@ -5591,7 +5591,7 @@ rec {
         dependencies = [
           {
             name = "windows-sys";
-            packageId = "windows-sys 0.60.2";
+            packageId = "windows-sys 0.61.2";
             target = { target, features }: (target."windows" or false);
             features = [ "Win32_System_Console" "Win32_Foundation" ];
           }
@@ -5616,7 +5616,7 @@ rec {
           }
           {
             name = "windows-sys";
-            packageId = "windows-sys 0.60.2";
+            packageId = "windows-sys 0.61.2";
             target = { target, features }: (target."windows" or false);
             features = [ "Win32_System_Console" "Win32_Foundation" ];
           }
@@ -8097,9 +8097,9 @@ rec {
       };
       "email-encoding" = rec {
         crateName = "email-encoding";
-        version = "0.4.3";
+        version = "0.4.4";
         edition = "2024";
-        sha256 = "010hyzsjb52bfx38b0f8ypr3js51iz6nz2xj8lzynb4z2vi0lscz";
+        sha256 = "0ayw3rd5d4zi29aigbakdq29kpdimfjm4f38hlakshb7fbwy2f9s";
         libName = "email_encoding";
         dependencies = [
           {
@@ -8121,16 +8121,23 @@ rec {
       };
       "email_address" = rec {
         crateName = "email_address";
-        version = "0.2.9";
-        edition = "2018";
-        sha256 = "0jf4v3npa524c7npy7w3jl0a6gng26f51a4bgzs3jqna12dz2yg0";
-        authors = [
-          "Simon Johnston <johnstonskj@gmail.com>"
-        ];
+        version = "0.3.1";
+        edition = "2024";
+        sha256 = "1g5i4ly4ah1gddm9yajwj9gnmcgqmwh6aqss57083z3zb2ni5hss";
         features = {
-          "default" = [ "serde_support" ];
+          "default" = [ "std" "serde_support" ];
+          "diesel" = [ "dep:diesel" ];
+          "diesel_support" = [ "diesel" ];
           "serde" = [ "dep:serde" ];
           "serde_support" = [ "serde" ];
+          "sqlx" = [ "sqlx_support" ];
+          "sqlx_postgres" = [ "sqlx" "sqlx/postgres" ];
+          "sqlx_support" = [ "dep:sqlx" ];
+          "std" = [ "diesel?/std" "serde?/std" ];
+          "utoipa" = [ "dep:utoipa" ];
+          "utoipa_support" = [ "std" "utoipa" ];
+          "zeroize" = [ "dep:zeroize" ];
+          "zeroize_support" = [ "zeroize" ];
         };
       };
       "encode_unicode" = rec {
@@ -8184,7 +8191,7 @@ rec {
           }
           {
             name = "windows-sys";
-            packageId = "windows-sys 0.52.0";
+            packageId = "windows-sys 0.61.2";
             target = { target, features }: (target."windows" or false);
             features = [ "Win32_Foundation" "Win32_System_Diagnostics_Debug" ];
           }
@@ -10887,12 +10894,12 @@ rec {
       };
       "lettre" = rec {
         crateName = "lettre";
-        version = "0.11.25";
+        version = "0.11.27";
         edition = "2024";
-        sha256 = "16d8mcj5iqdwmsvckndx5rryzh0k2hrq60arfzamcbmm4f10s00m";
+        sha256 = "1mqzgpb4w02x9rrg42whszpr6arsqvcmnx4y76ghz95h4fr5h9z0";
         authors = [
           "Alexis Mousset <contact@amousset.me>"
-          "Paolo Barbolini <paolo@paolo565.org>"
+          "Paolo Barbolini <paolo@paolobarbolini.it>"
         ];
         dependencies = [
           {
@@ -10916,11 +10923,6 @@ rec {
             usesDefaultFeatures = false;
           }
           {
-            name = "fastrand";
-            packageId = "fastrand";
-            optional = true;
-          }
-          {
             name = "futures-io";
             packageId = "futures-io";
             optional = true;
@@ -10931,6 +10933,11 @@ rec {
             optional = true;
             usesDefaultFeatures = false;
             features = [ "io" ];
+          }
+          {
+            name = "getrandom";
+            packageId = "getrandom 0.4.2";
+            optional = true;
           }
           {
             name = "hostname";
@@ -11022,7 +11029,7 @@ rec {
           "async-std1-rustls-tls" = [ "async-std1-rustls" "rustls-tls" ];
           "aws-lc-rs" = [ "rustls?/aws-lc-rs" ];
           "boring-tls" = [ "dep:boring" ];
-          "builder" = [ "dep:httpdate" "dep:mime" "dep:fastrand" "dep:quoted_printable" "dep:email-encoding" ];
+          "builder" = [ "dep:httpdate" "dep:mime" "dep:getrandom" "dep:quoted_printable" "dep:email-encoding" ];
           "default" = [ "smtp-transport" "pool" "native-tls" "hostname" "builder" ];
           "dkim" = [ "dep:base64" "dep:sha2" "dep:rsa" "dep:ed25519-dalek" ];
           "file-transport" = [ "dep:uuid" "tokio1_crate?/fs" "tokio1_crate?/io-util" ];
@@ -11047,7 +11054,7 @@ rec {
           "tokio1-rustls" = [ "tokio1" "rustls" "dep:tokio1_rustls" ];
           "tokio1-rustls-tls" = [ "tokio1-rustls" "rustls-tls" ];
           "tracing" = [ "dep:tracing" ];
-          "web" = [ "dep:web-time" ];
+          "web" = [ "dep:web-time" "getrandom?/wasm_js" ];
           "webpki-roots" = [ "dep:webpki-roots" ];
         };
         resolvedDefaultFeatures = [ "builder" "hostname" "pool" "ring" "rustls" "rustls-tls" "serde" "smtp-transport" "tokio1" "tokio1-rustls" "tokio1-rustls-tls" "webpki-roots" ];
@@ -11593,7 +11600,7 @@ rec {
         dependencies = [
           {
             name = "windows-sys";
-            packageId = "windows-sys 0.60.2";
+            packageId = "windows-sys 0.61.2";
             rename = "windows";
             target = { target, features }: (target."windows" or false);
             features = [ "Win32_Foundation" "Win32_System_Console" "Win32_Storage_FileSystem" "Win32_Security" ];
@@ -14552,7 +14559,7 @@ rec {
           }
           {
             name = "windows-sys";
-            packageId = "windows-sys 0.52.0";
+            packageId = "windows-sys 0.61.2";
             target = { target, features }: (target."windows" or false);
             features = [ "Win32_Foundation" "Win32_System_IO" "Win32_Networking_WinSock" ];
           }
@@ -16127,7 +16134,7 @@ rec {
           }
           {
             name = "windows-sys";
-            packageId = "windows-sys 0.52.0";
+            packageId = "windows-sys 0.61.2";
             target = { target, features }: (target."windows" or false);
             features = [ "Win32_Foundation" "Win32_Networking_WinSock" ];
           }
@@ -16399,7 +16406,7 @@ rec {
           }
           {
             name = "windows-sys";
-            packageId = "windows-sys 0.52.0";
+            packageId = "windows-sys 0.61.2";
             usesDefaultFeatures = false;
             target = { target, features }: (target."windows" or false);
             features = [ "Win32_Foundation" "Win32_Security_Cryptography" ];
@@ -17842,7 +17849,7 @@ rec {
           }
           {
             name = "windows-sys";
-            packageId = "windows-sys 0.60.2";
+            packageId = "windows-sys 0.61.2";
             target = { target, features }: (target."windows" or false);
             features = [ "Win32_Foundation" "Win32_Networking_WinSock" "Win32_System_IO" "Win32_System_Threading" "Win32_System_WindowsProgramming" ];
           }
@@ -18073,7 +18080,7 @@ rec {
           }
           {
             name = "windows-sys";
-            packageId = "windows-sys 0.52.0";
+            packageId = "windows-sys 0.61.2";
             target = { target, features }: (target."windows" or false);
             features = [ "Win32_Storage_FileSystem" "Win32_Foundation" ];
           }
@@ -21000,7 +21007,7 @@ rec {
         dependencies = [
           {
             name = "windows-sys";
-            packageId = "windows-sys 0.52.0";
+            packageId = "windows-sys 0.61.2";
             target = { target, features }: (target."windows" or false);
             features = [ "Win32_Foundation" "Win32_Storage_FileSystem" "Win32_System_Console" "Win32_System_SystemInformation" ];
           }
@@ -21401,7 +21408,7 @@ rec {
           "Win32_Web" = [ "Win32" ];
           "Win32_Web_InternetExplorer" = [ "Win32_Web" ];
         };
-        resolvedDefaultFeatures = [ "Win32" "Win32_Foundation" "Win32_Networking" "Win32_Networking_WinSock" "Win32_Security" "Win32_Security_Cryptography" "Win32_Storage" "Win32_Storage_FileSystem" "Win32_System" "Win32_System_Console" "Win32_System_Diagnostics" "Win32_System_Diagnostics_Debug" "Win32_System_IO" "Win32_System_SystemInformation" "Win32_System_Threading" "default" ];
+        resolvedDefaultFeatures = [ "Win32" "Win32_Foundation" "Win32_System" "Win32_System_Threading" "default" ];
       };
       "windows-sys 0.60.2" = rec {
         crateName = "windows-sys";
@@ -21666,7 +21673,7 @@ rec {
           "Win32_Web" = [ "Win32" ];
           "Win32_Web_InternetExplorer" = [ "Win32_Web" ];
         };
-        resolvedDefaultFeatures = [ "Win32" "Win32_Foundation" "Win32_Networking" "Win32_Networking_WinSock" "Win32_Security" "Win32_Storage" "Win32_Storage_FileSystem" "Win32_System" "Win32_System_Console" "Win32_System_IO" "Win32_System_Threading" "Win32_System_WindowsProgramming" "default" ];
+        resolvedDefaultFeatures = [ "Win32" "Win32_Foundation" "Win32_Storage" "Win32_Storage_FileSystem" "default" ];
       };
       "windows-sys 0.61.2" = rec {
         crateName = "windows-sys";
@@ -21928,7 +21935,7 @@ rec {
           "Win32_Web" = [ "Win32" ];
           "Win32_Web_InternetExplorer" = [ "Win32_Web" ];
         };
-        resolvedDefaultFeatures = [ "Wdk" "Wdk_Foundation" "Wdk_Storage" "Wdk_Storage_FileSystem" "Wdk_System" "Wdk_System_IO" "Win32" "Win32_Foundation" "Win32_Networking" "Win32_Networking_WinSock" "Win32_Security" "Win32_Security_Authentication" "Win32_Security_Authentication_Identity" "Win32_Security_Credentials" "Win32_Security_Cryptography" "Win32_Storage" "Win32_Storage_FileSystem" "Win32_System" "Win32_System_Console" "Win32_System_IO" "Win32_System_LibraryLoader" "Win32_System_Memory" "Win32_System_Pipes" "Win32_System_Registry" "Win32_System_SystemInformation" "Win32_System_SystemServices" "Win32_System_Threading" "Win32_System_WindowsProgramming" "Win32_UI" "Win32_UI_Input" "Win32_UI_Input_KeyboardAndMouse" "Win32_UI_WindowsAndMessaging" "default" ];
+        resolvedDefaultFeatures = [ "Wdk" "Wdk_Foundation" "Wdk_Storage" "Wdk_Storage_FileSystem" "Wdk_System" "Wdk_System_IO" "Win32" "Win32_Foundation" "Win32_Networking" "Win32_Networking_WinSock" "Win32_Security" "Win32_Security_Authentication" "Win32_Security_Authentication_Identity" "Win32_Security_Credentials" "Win32_Security_Cryptography" "Win32_Storage" "Win32_Storage_FileSystem" "Win32_System" "Win32_System_Console" "Win32_System_Diagnostics" "Win32_System_Diagnostics_Debug" "Win32_System_IO" "Win32_System_LibraryLoader" "Win32_System_Memory" "Win32_System_Pipes" "Win32_System_Registry" "Win32_System_SystemInformation" "Win32_System_SystemServices" "Win32_System_Threading" "Win32_System_WindowsProgramming" "Win32_UI" "Win32_UI_Input" "Win32_UI_Input_KeyboardAndMouse" "Win32_UI_WindowsAndMessaging" "default" ];
       };
       "windows-targets 0.52.6" = rec {
         crateName = "windows-targets";

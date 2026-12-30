@@ -2,7 +2,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     # clorinde was merged into cornucopia and removed from nixpkgs; keep the generator of the checked-in code.
-    nixpkgs-clorinde.url = "github:NixOS/nixpkgs/64c08a7ca051951c8eae34e3e3cb1e202fe36786";
+    nixpkgs-clorinde.url = "github:NixOS/nixpkgs/a24b1d5992eedca91d139cb40878a278120ec3af";
     fenix.url = "github:nix-community/fenix";
     devenv = {
       url = "github:cachix/devenv";
